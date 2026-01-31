@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Tab Manager Options</title>
+    <link rel="stylesheet" href="../popup/popup.css">
+    <style>
+        body {
+            min-width: 600px;
+            padding: 20px;
+            background: #f3f2f1;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 24px;
+        }
+        
+        h1 {
+            color: #0078d4;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #edebe9;
+        }
+        
+        h2 {
+            color: #323130;
+            margin: 24px 0 12px 0;
+            font-size: 18px;
+        }
+        
+        .section {
+            margin-bottom: 32px;
+            padding: 20px;
+            background: #faf9f8;
+            border-radius: 6px;
+            border-left: 4px solid #0078d4;
+        }
+        
+        .option-group {
+            margin-bottom: 20px;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #323130;
+        }
+        
+        .option-description {
+            font-size: 12px;
+            color: #605e5c;
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+        
+        select, input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #8a8886;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .checkbox-label {
+            margin: 0;
+            font-weight: normal;
+        }
+        
+        .color-preview {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            border: 1px solid #8a8886;
+            margin-left: 12px;
+            cursor: pointer;
+        }
+        
+        .color-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #edebe9;
+        }
+        
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background: #0078d4;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #106ebe;
+        }
+        
+        .btn-secondary {
+            background: #f3f2f1;
+            color: #323130;
+        }
+        
+        .btn-secondary:hover {
+            background: #edebe9;
+        }
+        
+        .btn-danger {
+            background: #d13438;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c42b1f;
+        }
+        
+        .status-message {
+            padding: 12px;
+            margin: 16px 0;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .status-success {
+            background: #dff6dd;
+            color: #107c10;
+            border: 1px solid #107c10;
+        }
+        
+        .status-error {
+            background: #fde7e9;
+            color: #d13438;
+            border: 1px solid #d13438;
+        }
+        
+        .shortcut-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .shortcut-input kbd {
+            padding: 4px 8px;
+            background: #edebe9;
+            border: 1px solid #8a8886;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .shortcut-input input {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tab Manager Settings</h1>
+        
+        <div id="statusMessage" class="status-message"></div>
+        
+        <!-- General Settings -->
+        <div class="section">
+            <h2>General Settings</h2>
+            
+            <div class="option-group">
+                <label class="option-label">Default View</label>
+                <select id="defaultView">
+                    <option value="all">All Windows</option>
+                    <option value="current">Current Window</option>
+                    <option value="pinned">Pinned Tabs</option>
+                    <option value="audible">Audible Tabs</option>
+                </select>
+                <div class="option-description">
+                    Default tab view when opening the extension
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <label class="option-label">Refresh Interval (seconds)</label>
+                <input type="number" id="refreshInterval" min="1" max="60" value="5">
+                <div class="option-description">
+                    How often to refresh tab information (1-60 seconds)
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="autoRefresh" checked>
+                    <label class="checkbox-label" for="autoRefresh">Auto-refresh tab list</label>
+                </div>
+                <div class="option-description">
+                    Automatically refresh tab list when changes are detected
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="showFavicons" checked>
+                    <label class="checkbox-label" for="showFavicons">Show favicons</label>
+                </div>
+                <div class="option-description">
+                    Display website favicons in the tab list
+                </div>
+            </div>
+        </div>
+        
+        <!-- Display Settings -->
+        <div class="section">
+            <h2>Display Settings</h2>
+            
+            <div class="option-group">
+                <label class="option-label">Items per page</label>
+                <input type="number" id="itemsPerPage" min="5" max="50" value="20">
+                <div class="option-description">
+                    Number of tabs to show per page in the list
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="compactMode">
+                    <label class="checkbox-label" for="compactMode">Compact mode</label>
+                </div>
+                <div class="option-description">
+                    Use a more compact display with less padding
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="showUrl" checked>
+                    <label class="checkbox-label" for="showUrl">Show URLs</label>
+                </div>
+                <div class="option-description">
+                    Display website URLs below tab titles
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <label class="option-label">Highlight color</label>
+                <div class="color-option">
+                    <input type="color" id="highlightColor" value="#0078d4">
+                    <div class="color-preview" id="colorPreview" style="background-color: #0078d4;"></div>
+                </div>
+                <div class="option-description">
+                    Color used for highlighting selected tabs
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bulk Operations -->
+        <div class="section">
+            <h2>Bulk Operations</h2>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="confirmBeforeClose" checked>
+                    <label class="checkbox-label" for="confirmBeforeClose">Confirm before closing tabs</label>
+                </div>
+                <div class="option-description">
+                    Show confirmation dialog when closing multiple tabs
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="closeProtected" checked>
+                    <label class="checkbox-label" for="closeProtected">Protect pinned tabs</label>
+                </div>
+                <div class="option-description">
+                    Prevent accidental closing of pinned tabs in bulk operations
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="reloadAllConfirmation" checked>
+                    <label class="checkbox-label" for="reloadAllConfirmation">Confirm before reloading all tabs</label>
+                </div>
+                <div class="option-description">
+                    Show confirmation when using "Reload All" feature
+                </div>
+            </div>
+        </div>
+        
+        <!-- Keyboard Shortcuts -->
+        <div class="section">
+            <h2>Keyboard Shortcuts</h2>
+            
+            <div class="option-group">
+                <label class="option-label">Open Tab Manager</label>
+                <div class="shortcut-input">
+                    <kbd>Ctrl</kbd>
+                    <kbd>Shift</kbd>
+                    <input type="text" id="shortcutOpen" value="T" maxlength="1" readonly>
+                </div>
+                <div class="option-description">
+                    Configure in Edge settings (edge://extensions/shortcuts)
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="enableKeyboardNav" checked>
+                    <label class="checkbox-label" for="enableKeyboardNav">Enable keyboard navigation</label>
+                </div>
+                <div class="option-description">
+                    Allow navigating tab list with arrow keys
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Management -->
+        <div class="section">
+            <h2>Data Management</h2>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="saveSessionHistory">
+                    <label class="checkbox-label" for="saveSessionHistory">Save session history</label>
+                </div>
+                <div class="option-description">
+                    Keep history of closed tabs and sessions
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <label class="option-label">History retention (days)</label>
+                <input type="number" id="historyRetention" min="1" max="365" value="30">
+                <div class="option-description">
+                    How long to keep tab history (1-365 days)
+                </div>
+            </div>
+            
+            <div class="option-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="exportWithTimestamp" checked>
+                    <label class="checkbox-label" for="exportWithTimestamp">Add timestamp to exports</label>
+                </div>
+                <div class="option-description">
+                    Include current date/time in exported filenames
+                </div>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="button-group">
+            <button id="saveBtn" class="btn-primary">Save Settings</button>
+            <button id="resetBtn" class="btn-secondary">Reset to Defaults</button>
+            <button id="exportSettingsBtn" class="btn-secondary">Export Settings</button>
+            <button id="importSettingsBtn" class="btn-secondary">Import Settings</button>
+            <button id="clearDataBtn" class="btn-danger">Clear All Data</button>
+        </div>
+    </div>
+    
+    <script src="options.js"></script>
+</body>
+</html>

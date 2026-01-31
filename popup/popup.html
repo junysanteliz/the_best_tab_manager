@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tab Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tab Manager</h1>
+      <div class="stats" id="stats">
+        <span>Loading...</span>
+      </div>
+    </header>
+    
+    <div class="controls">
+      <div class="filter-controls">
+        <select id="filterType">
+          <option value="all">All Tabs</option>
+          <option value="current">Current Window</option>
+          <option value="pinned">Pinned Tabs</option>
+          <option value="audible">Audible Tabs</option>
+          <option value="muted">Muted Tabs</option>
+        </select>
+        <button id="refreshBtn" title="Refresh">↻</button>
+      </div>
+      
+      <div class="bulk-actions">
+        <button id="reloadAll" class="btn-secondary">Reload All</button>
+        <button id="muteAll" class="btn-secondary">Mute All</button>
+        <button id="bookmarkAll" class="btn-secondary">Bookmark All</button>
+      </div>
+    </div>
+    
+    <div class="tabs-list" id="tabsList">
+      <div class="loading">Loading tabs...</div>
+    </div>
+    
+    <div class="actions">
+      <button id="exportBtn" class="btn-primary">Export Tab List</button>
+      <!-- Add this button next to Export button -->
+        <button id="importBtn" class="btn-primary">Import Tabs</button>
+      <button id="groupSimilarBtn" class="btn-primary">Group Similar Tabs</button>
+      <button id="closeDuplicatesBtn" class="btn-danger">Close Duplicates</button>
+    </div>
+  </div>
+  
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Edge Tab Manager",
+  "version": "1.3.1",
+  "description": "Manage and iterate through all open tabs in Microsoft Edge",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Tab Manager",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "export-tabs": {
+        "suggested_key": {
+        "default": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
+        },
+    "description": "Export all tabs"
+    },
+    "save-session": {
+        "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+        },
+    "description": "Save current session"
+    }
+  },
+  "web_accessible_resources": [{
+    "resources": ["content/*"],
+    "matches": ["<all_urls>"]
+  }]
+}
